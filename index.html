@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteo de parejas de pádel - PADEL STROKE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #3a86ff;
+            --primary-dark: #2563eb;
+            --secondary: #ff006e;
+            --accent: #8338ec;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #38b000;
+            --danger: #d00000;
+            --warning-bg: #e8f4ff;
+            --warning-border: var(--primary);
+            --grey: #6c757d;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+		
+		 textarea::placeholder {
+          color: #ccc;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            color: var(--dark);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+
+        header {
+            position: relative;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(to right, rgba(58, 12, 163, 0.85), rgba(67, 97, 238, 0.85));
+        }
+        
+        .header-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.2;
+            filter: blur(2px);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        h1 { 
+            font-size: 2.2rem; 
+            margin: 0; 
+            line-height: 1.3;
+        }
+        .header-brand {
+            font-size: rem;
+            font-weight: 700;
+            opacity: 0.95;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-top: 0.5rem;
+        }
+        .subtitle { font-size: 1.1rem; opacity: 0.9; }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 45% 1fr;
+            gap: 0;
+        }
+
+        .controls-column {
+            padding: 2rem;
+            border-right: 1px solid #e2e8f0;
+            background-color: var(--light);
+        }
+
+        .control-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+        .control-card:last-child {
+            margin-bottom: 0;
+        }
+        .control-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .results-column {
+            padding: 2rem;
+            background-color: #f8f9fa; /* Fons base de la columna */
+        }
+        
+        .results-column h2 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .results-header-extra {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .results-header-extra .clock-container {
+            background: var(--warning-bg);
+            color: var(--dark);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            border: 1px solid var(--primary);
+        }
+        
+        .results-header-extra .clock {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .input-group, .select-group { text-align: left; margin-bottom: 1.5rem; }
+        .input-group:last-child, .select-group:last-child { margin-bottom: 0; }
+
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+
+        textarea {
+            width: 100%;
+            min-height: 140px;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.3);
+        }
+
+        .counters-container {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background-color: #f0f4f8;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--grey);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .counters-container strong {
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .total-counter-group {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .collapsible-section {
+            margin-top: 1.5rem; /* Added margin to separate from the above element */
+            margin-bottom: 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        .collapsible-section summary {
+            font-weight: 600;
+            padding: 1rem;
+            cursor: pointer;
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .collapsible-section summary::after {
+            content: '▶';
+            transition: transform 0.2s;
+        }
+        .collapsible-section[open] summary::after {
+            transform: rotate(90deg);
+        }
+        .collapsible-content {
+            padding: 1rem;
+            border-top: 2px solid #e2e8f0;
+        }
+        .collapsible-content textarea {
+            min-height: 80px;
+        }
+
+        .select-group {
+            display: block;
+        }
+        
+        .custom-select-wrapper {
+            position: relative;
+            display: block;
+        }
+        .custom-select-wrapper::after {
+            content: '▼'; font-size: 0.8rem; color: var(--primary);
+            position: absolute; right: 1.2rem; top: 50%;
+            transform: translateY(-50%); pointer-events: none;
+        }
+        
+        select {
+            appearance: none; -webkit-appearance: none; -moz-appearance: none;
+            width: 100%;
+            padding: 0.8rem 2.5rem 0.8rem 1rem;
+            border: 2px solid #e2e8f0; border-radius: var(--border-radius);
+            font-size: 1rem; background: white; cursor: pointer;
+            transition: var(--transition);
+        }
+        select:focus { outline: none; border-color: var(--primary); }
+
+        #category-names-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        .category-name-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .button-group { display: flex; flex-direction: column; gap: 1rem; }
+        .btn {
+            color: white; border: none; padding: 1rem;
+            border-radius: var(--border-radius); font-size: 1.1rem;
+            font-weight: 600; cursor: pointer; transition: var(--transition);
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+            width: 100%;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); }
+        .btn.btn-primary { background: linear-gradient(to right, #7209b7, #3a0ca3); }
+        .btn.btn-secondary { background: linear-gradient(to right, var(--grey), #495057); }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            text-align: left;
+        }
+        
+        #results-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+			padding-bottom: 1.5rem;
+			aspect-ratio: 960 / 541;
+            color: var(--dark);
+            font-weight: 500;
+            text-align: center;
+            border: 2px dashed var(--primary-dark);
+            border-radius: var(--border-radius);
+            
+            position: relative;
+            overflow: hidden;
+            background-image: url('https://scontent.fvlc1-2.fna.fbcdn.net/v/t39.30808-6/476604546_1149654053835405_7123523670964576229_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=111&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=U05Sz1zM91MQ7kNvwHJaiRg&_nc_oc=Adlp643tROwPQ_j9KDvycKCVWGYpeKBw-mCEh7zs2V2sZejZ0WW5bZu6hHZVScFUSpI&_nc_zt=23&_nc_ht=scontent.fvlc1-2.fna&_nc_gid=xkCEiYMTH65-mR1ylTRngg&oh=00_AfWZJmGPSbvtJVhFy6_HNgwOJ20-42J5XU4V4-e8s3d6Pg&oe=68B543A5');
+			background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        #results-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.90);
+            z-index: 1;
+        }
+
+        #results-placeholder > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        #results-placeholder i {
+            font-size: 2rem;
+            margin-bottom: 0.25rem;
+            color: var(--primary-dark);
+        }
+
+        .results-action-area {
+            margin-top: 1.5rem;
+        }
+
+        #shuffle-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url('https://scontent.fvlc1-2.fna.fbcdn.net/v/t39.30808-6/476604546_1149654053835405_7123523670964576229_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=111&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=U05Sz1zM91MQ7kNvwHJaiRg&_nc_oc=Adlp643tROwPQ_j9KDvycKCVWGYpeKBw-mCEh7zs2V2sZejZ0WW5bZu6hHZVScFUSpI&_nc_zt=23&_nc_ht=scontent.fvlc1-2.fna&_nc_gid=xkCEiYMTH65-mR1ylTRngg&oh=00_AfWZJmGPSbvtJVhFy6_HNgwOJ20-42J5XU4V4-e8s3d6Pg&oe=68B543A5');
+            background-size: 100% auto; 
+            background-position: center center;
+            background-repeat: no-repeat;
+            z-index: 1040;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            font-size: 1.5rem;
+        }
+        .spinner {
+            width: 60px; height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .category {
+            background: white; border-radius: var(--border-radius);
+            overflow: hidden; border: 2px solid #e2e8f0;
+            animation: fadeIn 0.5s ease-out forwards;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .category-header {
+            background: linear-gradient(to right, #4361ee, #4cc9f0); color: white;
+            padding: 1rem; text-align: center; font-weight: 600; font-size: 1.2rem;
+        }
+
+        .category-header .pair-count {
+            font-weight: 400;
+            font-size: 0.9em;
+            opacity: 0.85;
+        }
+
+        .category-body { padding: 1rem; min-height: 100px; }
+
+        .player-pair {
+            padding: 0.8rem; background: #f8f9fa; border-radius: 8px; margin-bottom: 0.8rem;
+            display: flex; align-items: center; gap: 0.8rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            cursor: grab;
+            border: 1px solid #e2e8f0;
+        }
+        .player-pair.dragging { opacity: 0.5; }
+        .category-body.drag-over { background-color: #e0eaff; border: 2px dashed var(--primary); }
+        .player-icon { color: var(--primary); font-size: 1.2rem; }
+
+        #notification-container {
+            position: fixed; top: 20px; right: 20px; z-index: 1050;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .notification {
+            padding: 1rem 1.5rem; border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-weight: 500;
+            animation: slideIn 0.5s forwards; opacity: 0; transform: translateX(100%);
+            min-width: 300px;
+        }
+        .notification.error { background: #fff0f3; color: var(--danger); border-left: 5px solid var(--danger); }
+        .notification.warning { background: var(--warning-bg); color: var(--dark); border-left: 5px solid var(--warning-border); }
+        .notification.success { background: #f0fff4; color: var(--dark); border-left: 5px solid var(--success); }
+        .notification.exiting { animation: fadeOut 0.5s forwards; }
+
+        @keyframes slideIn { to { opacity: 1; transform: translateX(0); } }
+        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 992px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            .controls-column {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .header-top {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .container { max-width: 100%; }
+            .controls-column, .results-column, header { padding: 1.5rem; }
+            h1 { font-size: 1.8rem; }
+            #notification-container { right: 10px; left: 10px; top: 10px; }
+            .notification { min-width: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div id="notification-container"></div>
+    <div id="shuffle-overlay">
+        <div class="spinner"></div>
+        <span>Sorteando parejas...</span>
+    </div>
+    
+    <div class="container">
+        <header>
+            <img src="https://scontent.fvlc1-2.fna.fbcdn.net/v/t39.30808-6/476604546_1149654053835405_7123523670964576229_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=111&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=U05Sz1zM91MQ7kNvwHJaiRg&_nc_oc=Adlp643tROwPQ_j9KDvycKCVWGYpeKBw-mCEh7zs2V2sZejZ0WW5bZu6hHZVScFUSpI&_nc_zt=23&_nc_ht=scontent.fvlc1-2.fna&_nc_gid=xkCEiYMTH65-mR1ylTRngg&oh=00_AfWZJmGPSbvtJVhFy6_HNgwOJ20-42J5XU4V4-e8s3d6Pg&oe=68B543A5" alt="Cartel del torneo de pádel Stroke" class="header-background" onerror="this.style.display='none'">
+            <div class="header-content">
+                <div class="header-top">
+                    <h1>
+                        <i class="fas fa-table-tennis-paddle-ball"></i> Sorteo de parejas de pádel
+                        <span class="header-brand">PADEL STROKE</span>
+                    </h1>
+                </div>
+                <p class="subtitle">Organización de torneos de manera aleatoria y flexible</p>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <div class="controls-column">
+                <div class="control-card">
+                    <h3><i class="fas fa-users"></i> Parejas participantes</h3>
+                    <div class="input-group">
+                        <label for="players"><i class="fas fa-users"></i> Parejas de jugadores/as:</label>
+                        <textarea id="players" placeholder="Ejemplos:&#10;Marc Sanz, Alejandro Albella&#10;Sergi Mestre - Martín Huacuz&#10;Víctor Sancho / Pablo García&#10;Nacho Gómez y Ramon Alujas"></textarea>
+                    </div>
+                    <details class="collapsible-section">
+                        <summary>
+                            <span><i class="fas fa-star"></i> Cabezas de serie (Opcional)</span>
+                        </summary>
+                        <div class="collapsible-content">
+                            <textarea id="seeded-players" placeholder="Ej: Migue - Raul"></textarea>
+                        </div>
+                    </details>
+                    <div class="counters-container">
+                        <span>C. Serie: <strong id="seeded-counter">0</strong></span>
+                        <span>Resto: <strong id="players-counter">0</strong></span>
+                        <span class="total-counter-group">Total: <strong id="total-counter">0</strong></span>
+                    </div>
+                </div>
+
+                <div class="control-card">
+                    <h3><i class="fas fa-cogs"></i> Configuración del sorteo</h3>
+                    <div class="select-group">
+                        <label for="categories">Número de categorías:</label>
+                        <div class="custom-select-wrapper">
+                            <select id="categories">
+                                <option value="2" selected>2 categorías</option>
+                                <option value="3">3 categorías</option>
+                                <option value="4">4 categorías</option>
+                                <option value="5">5 categorías</option>
+                            </select>
+                        </div>
+                    </div>
+                    <details class="collapsible-section">
+                        <summary>
+                            <span><i class="fas fa-tags"></i> Nombre de las categorías (Opcional)</span>
+                        </summary>
+                        <div class="collapsible-content">
+                            <div id="category-names-container"></div>
+                        </div>
+                    </details>
+                </div>
+                
+                <div class="control-card">
+                    <h3><i class="fas fa-play-circle"></i> Acciones</h3>
+                    <div class="button-group">
+                        <button id="clear-button" class="btn btn-secondary">
+                            <i class="fas fa-trash-alt"></i> Limpiar Todo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-column">
+                 <h2><i class="fas fa-trophy"></i> Resultados del sorteo</h2>
+                 <div class="results-header-extra">
+                    <div class="clock-container">
+                        <i class="far fa-clock"></i>
+                        <div class="clock" id="clock">00:00:00</div>
+                    </div>
+                 </div>
+                 <div class="results-grid" id="results">
+                     <div id="results-placeholder">
+                         <p>Los resultados del sorteo aparecerán aquí.</p>
+                     </div>
+                 </div>
+                 <div class="results-action-area">
+                    <button id="draw-button" class="btn btn-primary">
+                        <i class="fas fa-random"></i> Sortear Parejas
+                    </button>
+                 </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const clockElement = document.getElementById('clock');
+            const playersTextarea = document.getElementById('players');
+            const seededPlayersTextarea = document.getElementById('seeded-players');
+            const categoriesSelect = document.getElementById('categories');
+            const categoryNamesContainer = document.getElementById('category-names-container');
+            const drawButton = document.getElementById('draw-button');
+            const clearButton = document.getElementById('clear-button');
+            const resultsContainer = document.getElementById('results');
+            const shuffleOverlay = document.getElementById('shuffle-overlay');
+            
+            const seededCounter = document.getElementById('seeded-counter');
+            const playersCounter = document.getElementById('players-counter');
+            const totalCounter = document.getElementById('total-counter');
+
+            const updateClock = () => {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('es-ES', { hour12: false });
+                clockElement.textContent = timeString;
+            };
+            setInterval(updateClock, 1000);
+            updateClock();
+
+            const updateCategoryNameInputs = () => {
+                const count = parseInt(categoriesSelect.value);
+                categoryNamesContainer.innerHTML = '';
+                for (let i = 1; i <= count; i++) {
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.className = 'category-name-input';
+                    input.placeholder = `Nombre Categoría ${i}`;
+                    categoryNamesContainer.appendChild(input);
+                }
+            };
+            categoriesSelect.addEventListener('change', updateCategoryNameInputs);
+            updateCategoryNameInputs();
+
+            const showNotification = (message, type = 'error') => {
+                const container = document.getElementById('notification-container');
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                container.appendChild(notification);
+                setTimeout(() => {
+                    notification.classList.add('exiting');
+                    notification.addEventListener('animationend', () => notification.remove());
+                }, 4000);
+            };
+
+            const shuffleArray = (array) => {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            };
+
+            const normalizePair = (pairString) => {
+                const standardizedString = pairString.toLowerCase()
+                                                 .replace(/\s+y\s+/i, '/')
+                                                 .replace(/\s*-\s*/g, '/')
+                                                 .replace(/\s*,\s*/g, '/');
+                const players = standardizedString.split('/')
+                                                  .map(p => p.trim())
+                                                  .filter(p => p)
+                                                  .sort();
+                return players.join(' / ');
+            };
+
+            const updateCounters = () => {
+                const getUniqueNormalizedPairs = (text) => {
+                    const lines = text.split('\n').map(line => line.trim()).filter(line => line);
+                    const normalizedSet = new Set();
+                    lines.forEach(line => {
+                        const normalized = normalizePair(line);
+                        if (normalized) {
+                            normalizedSet.add(normalized);
+                        }
+                    });
+                    return normalizedSet;
+                };
+
+                const seededNormalized = getUniqueNormalizedPairs(seededPlayersTextarea.value);
+                const regularNormalized = getUniqueNormalizedPairs(playersTextarea.value);
+
+                seededNormalized.forEach(pair => {
+                    if (regularNormalized.has(pair)) {
+                        regularNormalized.delete(pair);
+                    }
+                });
+
+                const seededCount = seededNormalized.size;
+                const regularCount = regularNormalized.size;
+                const totalCount = seededCount + regularCount;
+
+                seededCounter.textContent = seededCount;
+                playersCounter.textContent = regularCount;
+                totalCounter.textContent = totalCount;
+            };
+
+            seededPlayersTextarea.addEventListener('input', updateCounters);
+            playersTextarea.addEventListener('input', updateCounters);
+            
+            drawButton.addEventListener('click', () => {
+                const processAndFilterDuplicates = (text, existingNormalizedPairs = new Set()) => {
+                    const lines = text.split('\n').map(line => line.trim()).filter(line => line);
+                    const uniquePairs = [];
+                    const seenNormalized = new Set(existingNormalizedPairs);
+                    const duplicatesFound = [];
+
+                    lines.forEach(line => {
+                        const normalized = normalizePair(line);
+                        if (normalized && !seenNormalized.has(normalized)) {
+                            uniquePairs.push(line);
+                            seenNormalized.add(normalized);
+                        } else if (normalized) {
+                            duplicatesFound.push(line);
+                        }
+                    });
+
+                    return { uniquePairs, duplicatesFound, allNormalized: seenNormalized };
+                };
+                
+                const categoriesCount = parseInt(categoriesSelect.value);
+
+                const seededResult = processAndFilterDuplicates(seededPlayersTextarea.value);
+                const seededPairs = seededResult.uniquePairs;
+                if (seededResult.duplicatesFound.length > 0) {
+                    showNotification(`Cabezas de serie duplicados (ignorados): ${seededResult.duplicatesFound.join(', ')}`, 'warning');
+                }
+                
+                const regularPairsResult = processAndFilterDuplicates(playersTextarea.value, seededResult.allNormalized);
+                const regularPairs = regularPairsResult.uniquePairs;
+                if (regularPairsResult.duplicatesFound.length > 0) {
+                    showNotification(`Parejas duplicadas (ignoradas): ${regularPairsResult.duplicatesFound.join(', ')}`, 'warning');
+                }
+                
+                if (regularPairs.length === 0 && seededPairs.length === 0) {
+                    showNotification("Por favor, introduce la lista de parejas.");
+                    return;
+                }
+                if (seededPairs.length > categoriesCount) {
+                    showNotification(`No pueden haber más cabezas de serie (${seededPairs.length}) que categorías (${categoriesCount}).`, 'error');
+                    return;
+                }
+                const totalUniquePairs = regularPairs.length + seededPairs.length;
+                if (totalUniquePairs < categoriesCount) {
+                    showNotification(`Hay muy pocas parejas (${totalUniquePairs}) para ${categoriesCount} categorías.`, 'error');
+                    return;
+                }
+
+                shuffleOverlay.style.display = 'flex';
+                
+                setTimeout(() => {
+                    performDraw(regularPairs, seededPairs, categoriesCount);
+                    shuffleOverlay.style.display = 'none';
+                }, 1500);
+            });
+
+            const performDraw = (regularPairs, seededPairs, categoriesCount) => {
+                const shuffledRegularPairs = shuffleArray(regularPairs);
+                const shuffledSeededPairs = shuffleArray(seededPairs);
+                
+                const categories = Array.from({ length: categoriesCount }, () => []);
+
+                shuffledSeededPairs.forEach((pair, index) => {
+                    categories[index % categoriesCount].push(pair);
+                });
+                
+                let currentCategoryIndex = shuffledSeededPairs.length % categoriesCount;
+                shuffledRegularPairs.forEach(pair => {
+                    categories[currentCategoryIndex].push(pair);
+                    currentCategoryIndex = (currentCategoryIndex + 1) % categoriesCount;
+                });
+
+                displayResults(categories);
+                showNotification("Sorteo realizado con éxito.", 'success');
+            };
+
+            const displayResults = (categories) => {
+                resultsContainer.innerHTML = ''; 
+                const categoryNameInputs = document.querySelectorAll('.category-name-input');
+
+                categories.forEach((category, index) => {
+                    const categoryElement = document.createElement('div');
+                    categoryElement.className = 'category';
+                    const categoryName = categoryNameInputs[index]?.value.trim() || `Categoría ${index + 1}`;
+                    
+                    const pairCount = category.length;
+                    const countText = pairCount === 1 ? 'pareja' : 'parejas';
+                    
+                    const playersHTML = category.map(pair => `
+                        <div class="player-pair" draggable="true">
+                            <i class="fas fa-user-friends player-icon"></i>
+                            <span>${pair}</span>
+                        </div>`).join('');
+                    
+                    categoryElement.innerHTML = `
+                        <div class="category-header">${categoryName} <span class="pair-count">(${pairCount} ${countText})</span></div>
+                        <div class="category-body">${playersHTML}</div>
+                    `;
+                    resultsContainer.appendChild(categoryElement);
+                });
+
+                addDragAndDropListeners();
+            };
+            
+            const updateCategoryCounts = () => {
+                const categories = document.querySelectorAll('.category');
+                categories.forEach(category => {
+                    const header = category.querySelector('.category-header');
+                    const body = category.querySelector('.category-body');
+                    const pairCount = body.querySelectorAll('.player-pair').length;
+                    const countText = pairCount === 1 ? 'pareja' : 'parejas';
+                    
+                    const countSpan = header.querySelector('.pair-count');
+                    if(countSpan){
+                        countSpan.textContent = `(${pairCount} ${countText})`;
+                    }
+                });
+            };
+
+            const addDragAndDropListeners = () => {
+                const draggables = document.querySelectorAll('.player-pair');
+                const containers = document.querySelectorAll('.category-body');
+                let draggedItem = null;
+
+                draggables.forEach(draggable => {
+                    draggable.addEventListener('dragstart', () => {
+                        draggedItem = draggable;
+                        setTimeout(() => draggable.classList.add('dragging'), 0);
+                    });
+                    draggable.addEventListener('dragend', () => {
+                        if (draggedItem) {
+                           draggedItem.classList.remove('dragging');
+                        }
+                        draggedItem = null;
+                    });
+                });
+
+                containers.forEach(container => {
+                    container.addEventListener('dragover', e => {
+                        e.preventDefault();
+                        container.classList.add('drag-over');
+                    });
+                    container.addEventListener('dragleave', () => container.classList.remove('drag-over'));
+                    container.addEventListener('drop', e => {
+                        e.preventDefault();
+                        if (draggedItem) {
+                            container.appendChild(draggedItem);
+                            updateCategoryCounts();
+                        }
+                        container.classList.remove('drag-over');
+                    });
+                });
+            };
+            
+            const showInitialPlaceholder = () => {
+                resultsContainer.innerHTML = `
+                    <div id="results-placeholder">
+                         <p>Los resultados del sorteo aparecerán aquí.</p>
+                     </div>`;
+            };
+
+            clearButton.addEventListener('click', () => {
+                const isAlreadyClean = playersTextarea.value.trim() === '' && seededPlayersTextarea.value.trim() === '';
+                const resultsAreEmpty = resultsContainer.querySelector('#results-placeholder') !== null;
+
+                if (isAlreadyClean && resultsAreEmpty) {
+                    showNotification("No hay nada que limpiar.", 'warning');
+                } else {
+                    playersTextarea.value = '';
+                    seededPlayersTextarea.value = '';
+                    showInitialPlaceholder();
+                    categoriesSelect.value = "2";
+                    updateCategoryNameInputs();
+                    updateCounters();
+                    showNotification("Todo ha sido limpiado correctamente.", 'success');
+                }
+            });
+
+            showInitialPlaceholder();
+            updateCounters();
+        });
+    </script>
+</body>
+</html>
